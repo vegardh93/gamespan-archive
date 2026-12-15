@@ -1,0 +1,10 @@
+# Temporary Microsoft Office files
+~$*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Visual Studio Code settings
+.vscode/
