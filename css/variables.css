@@ -1,0 +1,40 @@
+:root {
+    /* Colors */
+    --color-background: #101418;
+    --color-surface: #1b222c;
+    --color-surface-hover: #283341;
+    --color-border: #364252;
+    --color-text: #f2f4f8;
+    --color-text-secondary: #a8b3c2;
+    --color-accent: #ffb454;
+    --color-accent-hover: #ffd08a;
+    --color-accent-text: #101418;
+    /* Font family */
+    --font-family: "Inter", Arial, sans-serif;
+    /* Font sizes */
+    --font-size-small: 0.875rem;
+    --font-size-body: 1rem;
+    --font-size-description: 1.125rem;
+    --font-size-heading-3: 1.25rem;
+    --font-size-website-name: 1.5rem;
+    --font-size-heading-2: 1.75rem;
+    --font-size-heading-1: 2.5rem;
+    /* Font weights */
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    /* Line heights */
+    --line-height-body: 1.6;
+    --line-height-heading: 1.2;
+    /* Spacing */
+    --spacing-small: 0.5rem;
+    --spacing-medium: 1rem;
+    --spacing-large: 1.5rem;
+    --spacing-extra-large: 2rem;
+    --spacing-section: 3rem;
+    /* Layout */
+    --max-content-width: 90rem;
+    --header-height: 4.5rem;
+    --border-radius: 0.5rem;
+}

@@ -1,0 +1,34 @@
+/* Use consistent box sizing throughout the website */
+* {
+    box-sizing: border-box;
+}
+
+/* Remove default margins and padding */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+}
+
+/* Prevent images from exceeding their containers */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Inherit typography in form elements */
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
