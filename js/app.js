@@ -475,3 +475,134 @@ function renderGenreCatalog() {
 }
 
 renderGenreCatalog();
+
+// Personal Library
+const personalLibrary = loadPersonalLibrary();
+
+// Load Personal Library
+function loadPersonalLibrary() {
+    const savedLibrary = localStorage.getItem("personalLibrary");
+
+    if (savedLibrary) {
+        return JSON.parse(savedLibrary);
+    } else {
+        return {
+            favorites: [],
+            wishlist: [],
+            owned: [],
+            completed: []
+        };
+    }
+}
+
+// Save Personal Library
+function savePersonalLibrary() {
+    localStorage.setItem("personalLibrary", JSON.stringify(personalLibrary));
+}
+
+// Library Management
+function toggleLibraryGame(category, gameId) {
+    const categoryGames = personalLibrary[category];
+    const gameIndex = categoryGames.indexOf(gameId);
+
+    if (gameIndex === -1) {
+        // Add the game if it is not already in the category.
+        categoryGames.push(gameId);
+    } else {
+        // Remove the game if it is already in the category.
+        categoryGames.splice(gameIndex, 1);
+    }
+
+    // Save the updated personal library.
+    savePersonalLibrary();
+
+    // Update the library buttons.
+    updateLibraryButtons();
+}
+
+// Favorites Management
+function toggleFavoriteGame() {
+    const selectedGame = getSelectedGame();
+
+    if (selectedGame) {
+        toggleLibraryGame("favorites", selectedGame.id);
+    }
+}
+
+const favoriteButton = document.getElementById("favorite-button");
+
+if (favoriteButton) {
+    favoriteButton.addEventListener("click", toggleFavoriteGame);
+}
+
+// Wishlist Management
+function toggleWishlistGame() {
+    const selectedGame = getSelectedGame();
+
+    if (selectedGame) {
+        toggleLibraryGame("wishlist", selectedGame.id);
+    }
+}
+
+const wishlistButton = document.getElementById("wishlist-button");
+
+if (wishlistButton) {
+    wishlistButton.addEventListener("click", toggleWishlistGame);
+}
+
+// Owned Games Management
+function toggleOwnedGame() {
+    const selectedGame = getSelectedGame();
+
+    if (selectedGame) {
+        toggleLibraryGame("owned", selectedGame.id);
+    }
+}
+
+const ownedButton = document.getElementById("owned-button");
+
+if (ownedButton) {
+    ownedButton.addEventListener("click", toggleOwnedGame);
+}
+
+// Completed Games Management
+function toggleCompletedGame() {
+    const selectedGame = getSelectedGame();
+
+    if (selectedGame) {
+        toggleLibraryGame("completed", selectedGame.id);
+    }
+}
+
+const completedButton = document.getElementById("completed-button");
+
+if (completedButton) {
+    completedButton.addEventListener("click", toggleCompletedGame);
+}
+
+// Library Button State
+function updateLibraryButton(button, category, gameId, inactiveText, activeText) {
+    if (personalLibrary[category].includes(gameId)) {
+        button.classList.remove("button--secondary");
+        button.classList.add("button--active");
+        button.textContent = activeText;
+    } else {
+        button.classList.remove("button--active");
+        button.classList.add("button--secondary");
+        button.textContent = inactiveText;
+    }
+}
+
+// Update Library Buttons
+function updateLibraryButtons() {
+    const selectedGame = getSelectedGame();
+
+    if (selectedGame && favoriteButton) {
+        updateLibraryButton(favoriteButton, "favorites", selectedGame.id, "Add to Favorites", "Remove from Favorites");
+        updateLibraryButton(wishlistButton, "wishlist", selectedGame.id, "Add to Wishlist", "Remove from Wishlist");
+        updateLibraryButton(ownedButton, "owned", selectedGame.id, "Mark as Owned", "Unmark as Owned");
+        updateLibraryButton(completedButton, "completed", selectedGame.id, "Mark as Completed", "Unmark as Completed");
+    }
+}
+
+updateLibraryButtons();
