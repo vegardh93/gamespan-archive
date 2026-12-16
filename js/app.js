@@ -542,3 +542,18 @@ const ownedButton = document.getElementById("owned-button");
 if (ownedButton) {
     ownedButton.addEventListener("click", toggleOwnedGame);
 }
+
+// Completed Games Management
+function toggleCompletedGame() {
+    const selectedGame = getSelectedGame();
+
+    if (selectedGame) {
+        toggleLibraryGame("completed", selectedGame.id);
+    }
+}
+
+const completedButton = document.getElementById("completed-button");
+
+if (completedButton) {
+    completedButton.addEventListener("click", toggleCompletedGame);
+}
