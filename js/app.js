@@ -43,3 +43,21 @@ function createGameCard(game, headingTag) {
 
     return gameCard;
 }
+
+// Game Catalog
+function renderGameCatalog() {
+    const gameCatalogGrid = document.getElementById("game-catalog-grid");
+    const gameResultsCount = document.getElementById("game-results-count");
+
+    // Only render the catalog on the games page.
+    if (gameCatalogGrid) {
+        games.forEach(function(game) {
+            const gameCard = createGameCard(game, "h2");
+            gameCatalogGrid.append(gameCard);
+        });
+
+        gameResultsCount.textContent = games.length + " games found";
+    }
+}
+
+renderGameCatalog();
