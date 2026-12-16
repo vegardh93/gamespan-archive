@@ -581,3 +581,47 @@ select:focus-visible {
     color: var(--color-text-secondary);
     text-align: center;
 }
+
+/* About */
+.about__title {
+    margin-bottom: var(--spacing-extra-large);
+}
+
+/* About Sections */
+.about__section {
+    margin-bottom: var(--spacing-section);
+}
+
+.about__section:last-child {
+    margin-bottom: 0;
+}
+
+.about__section-title {
+    margin-bottom: var(--spacing-medium);
+}
+
+.about__description {
+    margin-bottom: var(--spacing-medium);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-body);
+}
+
+/* Source Lists */
+.about__source-list {
+    padding-left: var(--spacing-large);
+    color: var(--color-text-secondary);
+}
+
+.about__source-list li {
+    margin-bottom: var(--spacing-small);
+}
+
+.about__source-list a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    overflow-wrap: break-word;
+}
+
+.about__source-list a:hover {
+    color: var(--color-accent-hover);
+}
