@@ -217,3 +217,51 @@ select:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
 }
+
+/* Game Grid */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-large);
+}
+
+/* Game Cards */
+.game-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-medium);
+    padding: var(--spacing-small);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+.game-card:hover {
+    background-color: var(--color-surface-hover);
+    border-color: var(--color-accent);
+}
+
+/* Game Card Cover */
+.game-card__cover {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    border-radius: var(--border-radius);
+}
+
+/* Game Card Information */
+.game-card__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small);
+}
+
+.game-card__title {
+    font-size: var(--font-size-heading-3);
+    font-weight: var(--font-weight-semibold);
+}
+
+.game-card__metadata {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-small);
+}
