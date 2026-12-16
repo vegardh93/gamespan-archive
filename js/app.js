@@ -512,3 +512,18 @@ const favoriteButton = document.getElementById("favorite-button");
 if (favoriteButton) {
     favoriteButton.addEventListener("click", toggleFavoriteGame);
 }
+
+// Wishlist Management
+function toggleWishlistGame() {
+    const selectedGame = getSelectedGame();
+
+    if (selectedGame) {
+        toggleLibraryGame("wishlist", selectedGame.id);
+    }
+}
+
+const wishlistButton = document.getElementById("wishlist-button");
+
+if (wishlistButton) {
+    wishlistButton.addEventListener("click", toggleWishlistGame);
+}
