@@ -223,6 +223,18 @@ function applyPlatformFilterFromUrl(platformFilter) {
     }
 }
 
+// Genre Filter from URL
+function applyGenreFilterFromUrl(genreFilter) {
+    const selectedGenre = genres.find(function(genre) {
+        return window.location.search === "?genre=" + encodeURIComponent(genre.name);
+    });
+
+    // Apply the genre filter if a matching genre is found.
+    if (selectedGenre) {
+        genreFilter.value = selectedGenre.name;
+    }
+}
+
 // Game Catalog Initialization
 function initializeGameCatalog() {
     const gameSearch = document.getElementById("game-search");
@@ -237,6 +249,7 @@ function initializeGameCatalog() {
         populatePlatformFilter();
         populateReleaseYearFilter();
         applyPlatformFilterFromUrl(platformFilter);
+        applyGenreFilterFromUrl(genreFilter);
 
         gameSearch.addEventListener("input", updateGameCatalog);
         genreFilter.addEventListener("change", updateGameCatalog);
@@ -441,7 +454,7 @@ function createGenreCard(genre) {
 
     const genreLink = document.createElement("a");
     genreLink.classList.add("button", "button--primary", "genre-card__link");
-    genreLink.href = "./games.html";
+    genreLink.href = "./games.html?genre=" + encodeURIComponent(genre.name);
     genreLink.textContent = "Browse Games";
 
     genreCard.append(genreTitle, genreDescription, genreLink);
