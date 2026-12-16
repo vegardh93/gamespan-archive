@@ -27,6 +27,11 @@
     .genre-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    /* Catalog Controls */
+    .catalog-controls {
+        grid-template-columns: repeat(2, 1fr);
+}
 }
 
 /* Hamburger Menu */
@@ -71,6 +76,11 @@
     .game-grid,
     .platform-grid,
     .genre-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Catalog Controls */
+    .catalog-controls {
         grid-template-columns: 1fr;
     }
 }
