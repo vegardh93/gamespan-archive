@@ -45,22 +45,49 @@ function createGameCard(game, headingTag) {
 }
 
 // Game Catalog
-function renderGameCatalog() {
+function renderGameCatalog(gameList) {
     const gameCatalogGrid = document.getElementById("game-catalog-grid");
     const gameResultsCount = document.getElementById("game-results-count");
 
-    // Only render the catalog on the games page.
     if (gameCatalogGrid) {
-        games.forEach(function(game) {
+        // Clear previously rendered game cards.
+        gameCatalogGrid.textContent = "";
+
+        gameList.forEach(function(game) {
             const gameCard = createGameCard(game, "h2");
             gameCatalogGrid.append(gameCard);
         });
 
-        gameResultsCount.textContent = games.length + " games found";
+        gameResultsCount.textContent = gameList.length + " games found";
     }
 }
 
-renderGameCatalog();
+// Game Search
+function updateGameCatalog() {
+    const gameSearch = document.getElementById("game-search");
+
+    if (gameSearch) {
+        const searchText = gameSearch.value.toLowerCase().trim();
+
+        const matchingGames = games.filter(function(game) {
+            return game.title.toLowerCase().includes(searchText);
+        });
+
+        renderGameCatalog(matchingGames);
+    }
+}
+
+// Game Catalog Initialization
+function initializeGameCatalog() {
+    const gameSearch = document.getElementById("game-search");
+
+    if (gameSearch) {
+        gameSearch.addEventListener("input", updateGameCatalog);
+        updateGameCatalog();
+    }
+}
+
+initializeGameCatalog();
 
 // Featured Games
 function renderFeaturedGames() {
