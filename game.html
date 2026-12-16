@@ -43,8 +43,57 @@
             </nav>
         </div>
     </header>
-    <!-- Main page content -->
+    <!-- Main Content -->
     <main>
+        <!-- Game Details -->
+        <section class="game-details">
+            <div class="game-details__container">
+                <!-- Back Navigation -->
+                <a class="game-details__back-link" href="./games.html">Back to Games</a>
+                <!-- Game Layout -->
+                <div class="game-details__layout">
+                    <!-- Game Cover -->
+                    <div class="game-details__cover" id="game-cover">
+                    </div>
+                    <!-- Game Content -->
+                    <div class="game-details__content">
+                        <h1 class="game-details__title" id="game-title">Game Details</h1>
+                        <!-- Game Description -->
+                        <p class="game-details__description" id="game-description"></p>
+                        <!-- Game Information -->
+                        <div class="game-details__information">
+                            <p class="game-details__information-item">
+                                <strong>Release Date:</strong>
+                                <span id="game-release-date"></span>
+                            </p>
+                            <p class="game-details__information-item">
+                                <strong>Developer:</strong>
+                                <span id="game-developer"></span>
+                            </p>
+                            <p class="game-details__information-item">
+                                <strong>Publisher:</strong>
+                                <span id="game-publisher"></span>
+                            </p>
+                            <p class="game-details__information-item">
+                                <strong>Genres:</strong>
+                                <span id="game-genres"></span>
+                            </p>
+                            <p class="game-details__information-item">
+                                <strong>Platforms:</strong>
+                                <span id="game-platforms"></span>
+                            </p>
+                        </div>
+                        <!-- Library Controls -->
+                        <div class="library-controls">
+                            <button class="button button--secondary" id="favorite-button" type="button">Add to Favorites</button>
+                            <button class="button button--secondary" id="wishlist-button" type="button">Add to Wishlist</button>
+                            <button class="button button--secondary" id="owned-button" type="button">Mark as Owned</button>
+                            <button class="button button--secondary" id="completed-button" type="button">Mark as Completed</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
     <!-- Footer -->
     <footer class="footer">
