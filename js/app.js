@@ -275,3 +275,66 @@ function renderTimelessClassics() {
 }
 
 renderTimelessClassics();
+
+// Selected Game
+function getSelectedGame() {
+    const gameId = window.location.search.slice(4);
+
+    // Find the game that matches the ID in the URL.
+    const selectedGame = games.find(function(game) {
+        return game.id === gameId;
+    });
+
+    return selectedGame;
+}
+
+// Game Details
+function renderGameDetails() {
+    const gameTitle = document.getElementById("game-title");
+
+    // Only render game details on the game details page.
+    if (gameTitle) {
+        const selectedGame = getSelectedGame();
+
+        if (selectedGame) {
+            const gameCover = document.getElementById("game-cover");
+            const gameDescription = document.getElementById("game-description");
+            const gameReleaseDate = document.getElementById("game-release-date");
+            const gameDeveloper = document.getElementById("game-developer");
+            const gamePublisher = document.getElementById("game-publisher");
+            const gameGenres = document.getElementById("game-genres");
+            const gamePlatforms = document.getElementById("game-platforms");
+
+            // Create the cover image.
+            const coverImage = document.createElement("img");
+            coverImage.src = selectedGame.coverImage;
+            coverImage.alt = "Cover art for " + selectedGame.title;
+
+            gameCover.append(coverImage);
+
+            // Display game information.
+            gameTitle.textContent = selectedGame.title;
+            gameDescription.textContent = selectedGame.description;
+            gameReleaseDate.textContent = selectedGame.releaseDate;
+            gameDeveloper.textContent = selectedGame.developer;
+            gamePublisher.textContent = selectedGame.publisher;
+            gameGenres.textContent = selectedGame.genres.join(", ");
+            gamePlatforms.textContent = selectedGame.platforms.join(", ");
+
+            document.title = "GameSpan Archive | " + selectedGame.title;
+        } else {
+            // Handle missing or invalid game identifiers.
+            const gameDetailsLayout = document.querySelector(".game-details__layout");
+            const gameDescription = document.getElementById("game-description");
+
+            gameTitle.textContent = "Game Not Found";
+            gameDescription.textContent = "The requested game could not be found in the database.";
+
+            gameDetailsLayout.classList.add("game-details__layout--not-found");
+
+            document.title = "GameSpan Archive | Game Not Found";
+        }
+    }
+}
+
+renderGameDetails();
