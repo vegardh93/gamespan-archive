@@ -10,3 +10,92 @@ function toggleNavigation() {
 }
 
 menuButton.addEventListener("click", toggleNavigation);
+
+// Game Cards
+function createGameCard(game, headingTag) {
+    const gameCard = document.createElement("a");
+    gameCard.classList.add("game-card");
+    gameCard.href = `./game.html?id=${game.id}`;
+
+    const gameCover = document.createElement("img");
+    gameCover.classList.add("game-card__cover");
+    gameCover.src = game.coverImage;
+    gameCover.alt = `Cover art for ${game.title}`;
+
+    const gameContent = document.createElement("div");
+    gameContent.classList.add("game-card__content");
+
+    const gameTitle = document.createElement(headingTag);
+    gameTitle.classList.add("game-card__title");
+    gameTitle.textContent = game.title;
+
+    const gameMetadata = document.createElement("p");
+    gameMetadata.classList.add("game-card__metadata");
+
+    // Extract the release year from the release date.
+    const releaseYear = game.releaseDate.slice(0, 4);
+
+    gameMetadata.textContent = game.releaseYear + " | " + game.primaryGenre;
+
+    // Assemble the game card.
+    gameContent.append(gameTitle, gameMetadata);
+    gameCard.append(gameCover, gameContent);
+
+    return gameCard;
+}
+
+// Game Catalog
+function renderGameCatalog() {
+    const gameCatalogGrid = document.getElementById("game-catalog-grid");
+    const gameResultsCount = document.getElementById("game-results-count");
+
+    // Only render the catalog on the games page.
+    if (gameCatalogGrid) {
+        games.forEach(function(game) {
+            const gameCard = createGameCard(game, "h2");
+            gameCatalogGrid.append(gameCard);
+        });
+
+        gameResultsCount.textContent = games.length + " games found";
+    }
+}
+
+renderGameCatalog();
+
+// Featured Games
+function renderFeaturedGames() {
+    const featuredGamesGrid = document.getElementById("featured-games-grid");
+
+    // Only render featured games on the home page.
+    if (featuredGamesGrid) {
+        const featuredGames = games.filter(function(game) {
+            return game.featured === true;
+        });
+
+        featuredGames.forEach(function(game) {
+            const gameCard = createGameCard(game, "h3");
+            featuredGamesGrid.append(gameCard);
+        });
+    }
+}
+
+renderFeaturedGames();
+
+// Timeless Classics
+function renderTimelessClassics() {
+    const timelessClassicsGrid = document.getElementById("timeless-classics-grid");
+
+    // Only render timeless classics on the home page.
+    if (timelessClassicsGrid) {
+        const timelessClassics = games.filter(function(game) {
+            return game.timelessClassic === true;
+        });
+
+        timelessClassics.forEach(function(game) {
+            const gameCard = createGameCard(game, "h3");
+            timelessClassicsGrid.append(gameCard);
+        });
+    }
+}
+
+renderTimelessClassics();
