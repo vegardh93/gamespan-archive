@@ -606,3 +606,15 @@ function updateLibraryButtons() {
 }
 
 updateLibraryButtons();
+
+// Retrieve Library Games
+function getLibraryGames(category) {
+    const categoryGames = personalLibrary[category];
+
+    // Find all games that belong to the selected library category.
+    const matchingGames = games.filter(function(game) {
+        return categoryGames.includes(game.id);
+    });
+
+    return matchingGames;
+}
