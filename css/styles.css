@@ -349,3 +349,52 @@ select:focus-visible {
 .catalog-controls__field select {
     cursor: pointer;
 }
+
+/* Hero */
+.hero {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    text-align: center;
+}
+
+.hero__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-large);
+}
+
+.hero__description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-description);
+}
+
+/* Featured Games */
+.featured-games__title {
+    margin-bottom: var(--spacing-large);
+}
+
+/* Random Game */
+.random-game {
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    text-align: center;
+}
+
+.random-game__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-medium);
+}
+
+.random-game__description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-description);
+}
+
+/* Timeless Classics */
+.timeless-classics__title {
+    margin-bottom: var(--spacing-large);
+}
