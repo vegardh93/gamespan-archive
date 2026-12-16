@@ -302,6 +302,8 @@ function renderGameDetails() {
             const gameReleaseDate = document.getElementById("game-release-date");
             const gameDeveloper = document.getElementById("game-developer");
             const gamePublisher = document.getElementById("game-publisher");
+            const gameGenres = document.getElementById("game-genres");
+            const gamePlatforms = document.getElementById("game-platforms");
 
             // Create the cover image.
             const coverImage = document.createElement("img");
@@ -316,6 +318,8 @@ function renderGameDetails() {
             gameReleaseDate.textContent = selectedGame.releaseDate;
             gameDeveloper.textContent = selectedGame.developer;
             gamePublisher.textContent = selectedGame.publisher;
+            gameGenres.textContent = selectedGame.genres.join(", ");
+            gamePlatforms.textContent = selectedGame.platforms.join(", ");
 
             // Update the browser tab title.
             document.title = "GameSpan Archive | " + selectedGame.title;
