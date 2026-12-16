@@ -61,3 +61,22 @@ function renderGameCatalog() {
 }
 
 renderGameCatalog();
+
+// Featured Games
+function renderFeaturedGames() {
+    const featuredGamesGrid = document.getElementById("featured-games-grid");
+
+    // Only render featured games on the home page.
+    if (featuredGamesGrid) {
+        const featuredGames = games.filter(function(game) {
+            return game.featured === true;
+        });
+
+        featuredGames.forEach(function(game) {
+            const gameCard = createGameCard(game, "h3");
+            featuredGamesGrid.append(gameCard);
+        });
+    }
+}
+
+renderFeaturedGames();
