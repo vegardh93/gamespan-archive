@@ -275,3 +275,15 @@ function renderTimelessClassics() {
 }
 
 renderTimelessClassics();
+
+// Selected Game
+function getSelectedGame() {
+    const gameId = window.location.search.slice(4);
+
+    // Find the game that matches the ID in the URL.
+    const selectedGame = games.find(function(game) {
+        return game.id === gameId;
+    });
+
+    return selectedGame;
+}
