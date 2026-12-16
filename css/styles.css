@@ -161,3 +161,59 @@ main {
     margin: 0 auto;
     padding: var(--spacing-section) var(--spacing-extra-large);
 }
+
+/* Buttons */
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-small) var(--spacing-large);
+    border: 1px solid transparent;
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-semibold);
+    text-align: center;
+    cursor: pointer;
+}
+
+/* Primary Buttons */
+.button--primary {
+    background-color: var(--color-accent);
+    color: var(--color-accent-text);
+}
+
+.button--primary:hover {
+    background-color: var(--color-accent-hover);
+}
+
+/* Secondary Buttons */
+.button--secondary {
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+.button--secondary:hover {
+    background-color: var(--color-surface-hover);
+    border-color: var(--color-accent);
+}
+
+/* Active Buttons */
+.button--active {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-text);
+}
+
+.button--active:hover {
+    background-color: var(--color-accent-hover);
+}
+
+/* Keyboard Focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
