@@ -638,3 +638,48 @@ function renderPersonalLibrary(category) {
 }
 
 renderPersonalLibrary("owned");
+
+// Library Category Selection
+const libraryCategoryButtons = document.querySelectorAll(".library-categories__button");
+
+// Select Library Category
+function selectLibraryCategory(category, selectedButton) {
+    // Remove the active state from all category buttons.
+    libraryCategoryButtons.forEach(function(button) {
+        button.classList.remove("library-categories__button--active");
+    });
+
+    // Highlight the selected category button.
+    selectedButton.classList.add("library-categories__button--active");
+
+    // Display games from the selected category.
+    renderPersonalLibrary(category);
+}
+
+// Library Category Initialization
+function initializeLibraryCategories() {
+    const ownedGamesCategory = document.getElementById("owned-games-category");
+    const favoritesCategory = document.getElementById("favorites-category");
+    const wishlistCategory = document.getElementById("wishlist-category");
+    const completedGamesCategory = document.getElementById("completed-games-category");
+
+    if (ownedGamesCategory) {
+        ownedGamesCategory.addEventListener("click", function() {
+            selectLibraryCategory("owned", ownedGamesCategory);
+        });
+
+        favoritesCategory.addEventListener("click", function() {
+            selectLibraryCategory("favorites", favoritesCategory);
+        });
+
+        wishlistCategory.addEventListener("click", function() {
+            selectLibraryCategory("wishlist", wishlistCategory);
+        });
+
+        completedGamesCategory.addEventListener("click", function() {
+            selectLibraryCategory("completed", completedGamesCategory);
+        });
+    }
+}
+
+initializeLibraryCategories();
