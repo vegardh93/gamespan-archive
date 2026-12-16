@@ -32,6 +32,12 @@
     .catalog-controls {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    /* Library Controls */
+    .library-controls {
+        grid-template-columns: 1fr;
+    }
+
 }
 
 /* Hamburger Menu */
@@ -127,12 +133,6 @@
     /* Catalog Controls */
     .catalog-controls {
         grid-template-columns: 1fr;
-    }
-
-    /* Library Controls */
-    .library-controls {
-        flex-direction: column;
-        align-items: stretch;
     }
     
     /* Library Categories */
