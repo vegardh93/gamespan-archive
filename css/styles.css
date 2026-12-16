@@ -398,3 +398,52 @@ select:focus-visible {
 .timeless-classics__title {
     margin-bottom: var(--spacing-large);
 }
+
+/* Game Catalog */
+.game-catalog__introduction {
+    margin-bottom: var(--spacing-extra-large);
+}
+
+.game-catalog__title {
+    margin-bottom: var(--spacing-small);
+}
+
+.game-catalog__description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-description);
+}
+
+/* Catalog Controls */
+.catalog-controls {
+    display: grid;
+    grid-template-columns: 2fr repeat(4, 1fr) auto;
+    align-items: end;
+    gap: var(--spacing-medium);
+    padding: var(--spacing-large);
+    margin-bottom: var(--spacing-large);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+.catalog-controls__field {
+    min-width: 0;
+}
+
+.catalog-controls .button {
+    min-height: 2.75rem;
+}
+
+/* Results Counter */
+.game-catalog__results {
+    margin-bottom: var(--spacing-large);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-small);
+}
+
+/* Empty State */
+.game-catalog__empty {
+    padding: var(--spacing-section);
+    color: var(--color-text-secondary);
+    text-align: center;
+}
