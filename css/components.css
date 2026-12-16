@@ -186,3 +186,9 @@ select:focus-visible {
 .catalog-controls__field select {
     cursor: pointer;
 }
+
+/* Form Control Borders */
+.catalog-controls input,
+.catalog-controls select {
+    border-color: var(--color-control-border);
+}
