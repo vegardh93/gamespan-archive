@@ -55,6 +55,49 @@
                         Browse the game catalog to find games by title, genre, platform, or release year.
                     </p>
                 </div>
+                <!-- Catalog Controls -->
+                <div class="catalog-controls">
+                    <!-- Search -->
+                    <div class="catalog-controls__field">
+                        <label for="game-search">Search</label>
+                        <input type="search" id="game-search" placeholder="Search games...">
+                    </div>
+                    <!-- Genre Filter -->
+                    <div class="catalog-controls__field">
+                        <label for="genre-filter">Genre</label>
+                        <select id="genre-filter">
+                            <option value="all">All Genres</option>
+                        </select>
+                    </div>
+                    <!-- Platform Filter -->
+                    <div class="catalog-controls__field">
+                        <label for="platform-filter">Platform</label>
+                        <select id="platform-filter">
+                            <option value="all">All Platforms</option>
+                        </select>
+                    </div>
+                    <!-- Release Year Filter -->
+                    <div class="catalog-controls__field">
+                        <label for="release-year-filter">Release Year</label>
+                        <select id="release-year-filter">
+                            <option value="all">All Years</option>
+                        </select>
+                    </div>
+                    <!-- Sorting -->
+                    <div class="catalog-controls__field">
+                        <label for="game-sort">Sort By</label>
+                        <select id="game-sort">
+                            <option value="titleAscending">Title (A–Z)</option>
+                            <option value="titleDescending">Title (Z–A)</option>
+                            <option value="releaseYearDescending">Release Year (Newest First)</option>
+                            <option value="releaseYearAscending">Release Year (Oldest First)</option>
+                        </select>
+                    </div>
+                    <!-- Reset Filters -->
+                    <button class="button button--secondary" id="reset-filters-button" type="button">
+                        Reset Filters
+                    </button>
+                </div>
             </div>
         </section>
     </main>
