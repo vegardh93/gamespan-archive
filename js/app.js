@@ -35,7 +35,7 @@ function createGameCard(game, headingTag) {
     // Extract the release year from the release date.
     const releaseYear = game.releaseDate.slice(0, 4);
 
-    gameMetadata.textContent = game.releaseYear + " | " + game.primaryGenre;
+    gameMetadata.textContent = releaseYear + " | " + game.primaryGenre;
 
     // Assemble the game card.
     gameContent.append(gameTitle, gameMetadata);
@@ -78,20 +78,39 @@ function populateGenreFilter() {
     }
 }
 
+// Platform Filter
+function populatePlatformFilter() {
+    const platformFilter = document.getElementById("platform-filter");
+
+    if (platformFilter) {
+        platforms.forEach(function(platform) {
+            const option = document.createElement("option");
+
+            option.value = platform.name;
+            option.textContent = platform.name;
+
+            platformFilter.append(option);
+        });
+    }
+}
+
 // Game Search and Filtering
 function updateGameCatalog() {
     const gameSearch = document.getElementById("game-search");
     const genreFilter = document.getElementById("genre-filter");
+    const platformFilter = document.getElementById("platform-filter");
 
     if (gameSearch) {
         const searchText = gameSearch.value.toLowerCase().trim();
         const selectedGenre = genreFilter.value;
+        const selectedPlatform = platformFilter.value;
 
         const matchingGames = games.filter(function(game) {
             const matchesSearch = game.title.toLowerCase().includes(searchText);
             const matchesGenre = selectedGenre === "all" || game.genres.includes(selectedGenre);
+            const matchesPlatform = selectedPlatform === "all" || game.platforms.includes(selectedPlatform);
 
-            return matchesSearch && matchesGenre;
+            return matchesSearch && matchesGenre && matchesPlatform;
         });
 
         renderGameCatalog(matchingGames);
@@ -101,9 +120,17 @@ function updateGameCatalog() {
 // Game Catalog Initialization
 function initializeGameCatalog() {
     const gameSearch = document.getElementById("game-search");
+    const genreFilter = document.getElementById("genre-filter");
+    const platformFilter = document.getElementById("platform-filter");
 
     if (gameSearch) {
+        populateGenreFilter();
+        populatePlatformFilter();
+
         gameSearch.addEventListener("input", updateGameCatalog);
+        genreFilter.addEventListener("change", updateGameCatalog);
+        platformFilter.addEventListener("change", updateGameCatalog);
+
         updateGameCatalog();
     }
 }
