@@ -1,0 +1,187 @@
+/* Buttons */
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-small) var(--spacing-large);
+    border: 1px solid transparent;
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-semibold);
+    text-align: center;
+    cursor: pointer;
+}
+
+/* Primary Buttons */
+.button--primary {
+    background-color: var(--color-accent);
+    color: var(--color-accent-text);
+}
+
+.button--primary:hover {
+    background-color: var(--color-accent-hover);
+}
+
+/* Secondary Buttons */
+.button--secondary {
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+.button--secondary:hover {
+    background-color: var(--color-surface-hover);
+    border-color: var(--color-accent);
+}
+
+/* Active Buttons */
+.button--active {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-text);
+}
+
+.button--active:hover {
+    background-color: var(--color-accent-hover);
+}
+
+/* Keyboard Focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Game Grid */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-large);
+}
+
+/* Game Cards */
+.game-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-medium);
+    padding: var(--spacing-small);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+.game-card:hover {
+    background-color: var(--color-surface-hover);
+    border-color: var(--color-accent);
+}
+
+/* Game Card Cover */
+.game-card__cover {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    border-radius: var(--border-radius);
+}
+
+/* Game Card Information */
+.game-card__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small);
+}
+
+.game-card__title {
+    font-size: var(--font-size-heading-3);
+    font-weight: var(--font-weight-semibold);
+}
+
+.game-card__metadata {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-small);
+}
+
+/* Platform and Genre Grids */
+.platform-grid,
+.genre-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-large);
+}
+
+/* Platform and Genre Cards */
+.platform-card,
+.genre-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-medium);
+    min-height: 12.5rem;
+    padding: var(--spacing-large);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+/* Card Titles */
+.platform-card__title,
+.genre-card__title {
+    font-size: var(--font-size-heading-3);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Card Information */
+.platform-card__metadata,
+.genre-card__description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-body);
+}
+
+/* Card Links */
+.platform-card__link,
+.genre-card__link {
+    margin-top: auto;
+}
+
+/* Form Fields */
+.catalog-controls__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small);
+}
+
+/* Form Labels */
+.catalog-controls__field label {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+}
+
+/* Search Fields and Dropdown Menus */
+.catalog-controls__field input,
+.catalog-controls__field select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: var(--spacing-small) var(--spacing-medium);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+/* Search Placeholder */
+.catalog-controls__field input::placeholder {
+    color: var(--color-text-secondary);
+}
+
+/* Form Field Hover */
+.catalog-controls__field input:hover,
+.catalog-controls__field select:hover {
+    border-color: var(--color-accent);
+}
+
+/* Dropdown Menus */
+.catalog-controls__field select {
+    cursor: pointer;
+}
