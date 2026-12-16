@@ -349,3 +349,279 @@ select:focus-visible {
 .catalog-controls__field select {
     cursor: pointer;
 }
+
+/* Hero */
+.hero {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    text-align: center;
+}
+
+.hero__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-large);
+}
+
+.hero__description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-description);
+}
+
+/* Featured Games */
+.featured-games__title {
+    margin-bottom: var(--spacing-large);
+}
+
+/* Random Game */
+.random-game {
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    text-align: center;
+}
+
+.random-game__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-medium);
+}
+
+.random-game__description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-description);
+}
+
+/* Timeless Classics */
+.timeless-classics__title {
+    margin-bottom: var(--spacing-large);
+}
+
+/* Game Catalog */
+.game-catalog__introduction {
+    margin-bottom: var(--spacing-extra-large);
+}
+
+.game-catalog__title {
+    margin-bottom: var(--spacing-small);
+}
+
+.game-catalog__description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-description);
+}
+
+/* Catalog Controls */
+.catalog-controls {
+    display: grid;
+    grid-template-columns: 2fr repeat(4, 1fr) auto;
+    align-items: end;
+    gap: var(--spacing-medium);
+    padding: var(--spacing-large);
+    margin-bottom: var(--spacing-large);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+.catalog-controls__field {
+    min-width: 0;
+}
+
+.catalog-controls .button {
+    min-height: 2.75rem;
+}
+
+/* Results Counter */
+.game-catalog__results {
+    margin-bottom: var(--spacing-large);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-small);
+}
+
+/* Empty State */
+.game-catalog__empty {
+    padding: var(--spacing-section);
+    color: var(--color-text-secondary);
+    text-align: center;
+}
+
+/* Game Details */
+.game-details__back-link {
+    display: inline-block;
+    margin-bottom: var(--spacing-large);
+    color: var(--color-accent);
+}
+
+.game-details__back-link:hover {
+    color: var(--color-accent-hover);
+}
+
+/* Game Details Layout */
+.game-details__layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+    gap: var(--spacing-extra-large);
+}
+
+/* Game Cover */
+.game-details__cover img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    border-radius: var(--border-radius);
+}
+
+/* Game Content */
+.game-details__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-large);
+}
+
+.game-details__description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-description);
+}
+
+/* Game Information */
+.game-details__information {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small);
+}
+
+.game-details__information-item {
+    color: var(--color-text-secondary);
+}
+
+.game-details__information-item strong {
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Library Controls */
+.library-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-medium);
+    margin-top: var(--spacing-medium);
+}
+
+/* Platform and Genre Catalogs */
+.platform-catalog__introduction,
+.genre-catalog__introduction {
+    margin-bottom: var(--spacing-extra-large);
+}
+
+.platform-catalog__title,
+.genre-catalog__title {
+    margin-bottom: var(--spacing-small);
+}
+
+.platform-catalog__description,
+.genre-catalog__description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-description);
+}
+
+/* Personal Library */
+.personal-library__introduction {
+    margin-bottom: var(--spacing-extra-large);
+}
+
+.personal-library__title {
+    margin-bottom: var(--spacing-small);
+}
+
+.personal-library__description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-description);
+}
+
+/* Library Categories */
+.library-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-medium);
+    margin-bottom: var(--spacing-extra-large);
+}
+
+.library-categories__button {
+    padding: var(--spacing-small) var(--spacing-large);
+    background-color: var(--color-surface);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+}
+
+.library-categories__button:hover {
+    background-color: var(--color-surface-hover);
+    border-color: var(--color-accent);
+}
+
+.library-categories__button--active {
+    background-color: var(--color-accent);
+    color: var(--color-accent-text);
+    border-color: var(--color-accent);
+}
+
+.library-categories__button--active:hover {
+    background-color: var(--color-accent-hover);
+}
+
+/* Empty Library */
+.personal-library__empty {
+    padding: var(--spacing-section);
+    color: var(--color-text-secondary);
+    text-align: center;
+}
+
+/* About */
+.about__title {
+    margin-bottom: var(--spacing-extra-large);
+}
+
+/* About Sections */
+.about__section {
+    margin-bottom: var(--spacing-section);
+}
+
+.about__section:last-child {
+    margin-bottom: 0;
+}
+
+.about__section-title {
+    margin-bottom: var(--spacing-medium);
+}
+
+.about__description {
+    margin-bottom: var(--spacing-medium);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-body);
+}
+
+/* Source Lists */
+.about__source-list {
+    padding-left: var(--spacing-large);
+    color: var(--color-text-secondary);
+}
+
+.about__source-list li {
+    margin-bottom: var(--spacing-small);
+}
+
+.about__source-list a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    overflow-wrap: break-word;
+}
+
+.about__source-list a:hover {
+    color: var(--color-accent-hover);
+}
