@@ -43,8 +43,34 @@
             </nav>
         </div>
     </header>
-    <!-- Main page content -->
+    <!-- Main Content -->
     <main>
+        <!-- Personal Library -->
+        <section class="personal-library">
+            <div class="personal-library__container">
+                <!-- Page Introduction -->
+                <div class="personal-library__introduction">
+                    <h1 class="personal-library__title">My Library</h1>
+                    <p class="personal-library__description">
+                        Organize your personal collection of video games.
+                    </p>
+                </div>
+                <!-- Library Categories -->
+                <div class="library-categories">
+                    <button class="library-categories__button library-categories__button--active" id="owned-games-category" type="button">Owned Games</button>
+                    <button class="library-categories__button" id="favorites-category" type="button">Favorites</button>
+                    <button class="library-categories__button" id="wishlist-category" type="button">Wishlist</button>
+                    <button class="library-categories__button" id="completed-games-category" type="button">Completed Games</button>
+                </div>
+                <!-- Library Grid -->
+                <div class="game-grid" id="library-catalog-grid">
+                </div>
+                <!-- Empty State -->
+                <p class="personal-library__empty" id="library-catalog-empty" hidden>
+                    No games have been added to this category yet.
+                </p>
+            </div>
+        </section>
     </main>
     <!-- Footer -->
     <footer class="footer">
