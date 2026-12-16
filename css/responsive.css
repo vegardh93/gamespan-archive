@@ -20,6 +20,13 @@
     .navigation__list {
         gap: var(--spacing-small);
     }
+
+    /* Catalog Grids */
+    .game-grid,
+    .platform-grid,
+    .genre-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 /* Hamburger Menu */
@@ -56,5 +63,14 @@
     .navigation__link {
         display: block;
         padding: var(--spacing-small);
+    }
+}
+
+@media (max-width: 480px) {
+    /* Catalog Grids */
+    .game-grid,
+    .platform-grid,
+    .genre-grid {
+        grid-template-columns: 1fr;
     }
 }
