@@ -10,3 +10,41 @@
     font-style: normal;
     font-display: swap;
 }
+
+/* Global Styles */
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-body);
+}
+
+/* Headings */
+h1,
+h2,
+h3 {
+    line-height: var(--line-height-heading);
+}
+
+h1 {
+    font-size: var(--font-size-heading-1);
+    font-weight: var(--font-weight-bold);
+}
+
+h2 {
+    font-size: var(--font-size-heading-2);
+    font-weight: var(--font-weight-semibold);
+}
+
+h3 {
+    font-size: var(--font-size-heading-3);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Links */
+a {
+    color: var(--color-text);
+    text-decoration: none;
+}
