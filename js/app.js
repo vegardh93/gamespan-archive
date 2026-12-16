@@ -58,7 +58,12 @@ function renderGameCatalog(gameList) {
             gameCatalogGrid.append(gameCard);
         });
 
-        gameResultsCount.textContent = gameList.length + " games found";
+        // Update the results counter.
+        if (gameList.length === 1) {
+            gameResultsCount.textContent = "1 game found";
+        } else {
+            gameResultsCount.textContent = gameList.length + " games found";
+        }
     }
 }
 
