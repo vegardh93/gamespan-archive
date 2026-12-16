@@ -1,3 +1,12 @@
-/* Import foundational styles */
-@import url("reset.css");
-@import url("variables.css");
+/* Stylesheet Imports */
+@import url("./reset.css");
+@import url("./variables.css");
+
+/* Fonts */
+@font-face {
+    font-family: "Inter";
+    src: url("../assets/fonts/inter-variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
