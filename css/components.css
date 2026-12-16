@@ -192,3 +192,14 @@ select:focus-visible {
 .catalog-controls select {
     border-color: var(--color-control-border);
 }
+
+/* Library Game Cards */
+.library-game-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small);
+}
+
+.library-game-card .game-card {
+    flex: 1;
+}

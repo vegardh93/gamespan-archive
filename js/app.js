@@ -619,6 +619,29 @@ function getLibraryGames(category) {
     return matchingGames;
 }
 
+// Library Game Card
+function createLibraryGameCard(game, category) {
+    const libraryGameCard = document.createElement("div");
+    libraryGameCard.classList.add("library-game-card");
+
+    const gameCard = createGameCard(game, "h2");
+
+    const removeButton = document.createElement("button");
+    removeButton.classList.add("button", "button--secondary");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+    removeButton.setAttribute("aria-label", "Remove " + game.title + " from this category");
+
+    removeButton.addEventListener("click", function() {
+        toggleLibraryGame(category, game.id);
+        renderPersonalLibrary(category);
+    });
+
+    libraryGameCard.append(gameCard, removeButton);
+
+    return libraryGameCard;
+}
+
 // Render Personal Library
 function renderPersonalLibrary(category) {
     const libraryCatalogGrid = document.getElementById("library-catalog-grid");
@@ -632,7 +655,7 @@ function renderPersonalLibrary(category) {
 
         // Create a game card for each saved game.
         libraryGames.forEach(function(game) {
-            const gameCard = createGameCard(game, "h2");
+            const gameCard = createLibraryGameCard(game, category);
             libraryCatalogGrid.append(gameCard);
         });
 
