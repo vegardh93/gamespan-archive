@@ -80,3 +80,22 @@ function renderFeaturedGames() {
 }
 
 renderFeaturedGames();
+
+// Timeless Classics
+function renderTimelessClassics() {
+    const timelessClassicsGrid = document.getElementById("timeless-classics-grid");
+
+    // Only render timeless classics on the home page.
+    if (timelessClassicsGrid) {
+        const timelessClassics = games.filter(function(game) {
+            return game.timelessClassic === true;
+        });
+
+        timelessClassics.forEach(function(game) {
+            const gameCard = createGameCard(game, "h3");
+            timelessClassicsGrid.append(gameCard);
+        });
+    }
+}
+
+renderTimelessClassics();
