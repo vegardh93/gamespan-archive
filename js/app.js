@@ -62,15 +62,36 @@ function renderGameCatalog(gameList) {
     }
 }
 
-// Game Search
+// Genre Filter
+function populateGenreFilter() {
+    const genreFilter = document.getElementById("genre-filter");
+
+    if (genreFilter) {
+        genres.forEach(function(genre) {
+            const option = document.createElement("option");
+
+            option.value = genre.name;
+            option.textContent = genre.name;
+
+            genreFilter.append(option);
+        });
+    }
+}
+
+// Game Search and Filtering
 function updateGameCatalog() {
     const gameSearch = document.getElementById("game-search");
+    const genreFilter = document.getElementById("genre-filter");
 
     if (gameSearch) {
         const searchText = gameSearch.value.toLowerCase().trim();
+        const selectedGenre = genreFilter.value;
 
         const matchingGames = games.filter(function(game) {
-            return game.title.toLowerCase().includes(searchText);
+            const matchesSearch = game.title.toLowerCase().includes(searchText);
+            const matchesGenre = selectedGenre === "all" || game.genres.includes(selectedGenre);
+
+            return matchesSearch && matchesGenre;
         });
 
         renderGameCatalog(matchingGames);
