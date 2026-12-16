@@ -265,3 +265,45 @@ select:focus-visible {
     color: var(--color-text-secondary);
     font-size: var(--font-size-small);
 }
+
+/* Platform and Genre Grids */
+.platform-grid,
+.genre-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-large);
+}
+
+/* Platform and Genre Cards */
+.platform-card,
+.genre-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-medium);
+    min-height: 12.5rem;
+    padding: var(--spacing-large);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+/* Card Titles */
+.platform-card__title,
+.genre-card__title {
+    font-size: var(--font-size-heading-3);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Card Information */
+.platform-card__metadata,
+.genre-card__description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-body);
+}
+
+/* Card Links */
+.platform-card__link,
+.genre-card__link {
+    margin-top: auto;
+}
