@@ -91,3 +91,49 @@ a {
 .navigation__link--active {
     color: var(--color-accent);
 }
+
+/* Footer */
+.footer {
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+}
+
+.footer__container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-large);
+    max-width: var(--max-content-width);
+    margin: 0 auto;
+    padding: var(--spacing-extra-large);
+}
+
+.footer__brand {
+    color: var(--color-accent);
+    font-size: var(--font-size-website-name);
+    font-weight: var(--font-weight-bold);
+}
+
+.footer__list {
+    display: flex;
+    gap: var(--spacing-large);
+    list-style: none;
+}
+
+.footer__link {
+    color: var(--color-text-secondary);
+    font-weight: var(--font-weight-medium);
+}
+
+.footer__link:hover {
+    color: var(--color-accent-hover);
+}
+
+.footer__disclaimer {
+    width: 100%;
+    padding-top: var(--spacing-medium);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-small);
+}
