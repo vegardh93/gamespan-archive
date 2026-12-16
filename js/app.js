@@ -287,3 +287,40 @@ function getSelectedGame() {
 
     return selectedGame;
 }
+
+// Game Details
+function renderGameDetails() {
+    const gameTitle = document.getElementById("game-title");
+
+    // Only render game details on the game details page.
+    if (gameTitle) {
+        const selectedGame = getSelectedGame();
+
+        if (selectedGame) {
+            const gameCover = document.getElementById("game-cover");
+            const gameDescription = document.getElementById("game-description");
+            const gameReleaseDate = document.getElementById("game-release-date");
+            const gameDeveloper = document.getElementById("game-developer");
+            const gamePublisher = document.getElementById("game-publisher");
+
+            // Create the cover image.
+            const coverImage = document.createElement("img");
+            coverImage.src = selectedGame.coverImage;
+            coverImage.alt = "Cover art for " + selectedGame.title;
+
+            gameCover.append(coverImage);
+
+            // Display game information.
+            gameTitle.textContent = selectedGame.title;
+            gameDescription.textContent = selectedGame.description;
+            gameReleaseDate.textContent = selectedGame.releaseDate;
+            gameDeveloper.textContent = selectedGame.developer;
+            gamePublisher.textContent = selectedGame.publisher;
+
+            // Update the browser tab title.
+            document.title = "GameSpan Archive | " + selectedGame.title;
+        }
+    }
+}
+
+renderGameDetails();
