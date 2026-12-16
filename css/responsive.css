@@ -31,7 +31,7 @@
     /* Catalog Controls */
     .catalog-controls {
         grid-template-columns: repeat(2, 1fr);
-}
+    }
 }
 
 /* Hamburger Menu */
@@ -68,6 +68,16 @@
     .navigation__link {
         display: block;
         padding: var(--spacing-small);
+    }
+
+    /* Game Details */
+    .game-details__layout {
+        grid-template-columns: 1fr;
+    }
+
+    .game-details__cover {
+        max-width: 20rem;
+        margin: 0 auto;
     }
 }
 
