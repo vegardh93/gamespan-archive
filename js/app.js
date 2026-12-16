@@ -48,6 +48,7 @@ function createGameCard(game, headingTag) {
 function renderGameCatalog(gameList) {
     const gameCatalogGrid = document.getElementById("game-catalog-grid");
     const gameResultsCount = document.getElementById("game-results-count");
+    const gameCatalogEmpty = document.getElementById("game-catalog-empty");
 
     if (gameCatalogGrid) {
         // Clear previously rendered game cards.
@@ -63,6 +64,13 @@ function renderGameCatalog(gameList) {
             gameResultsCount.textContent = "1 game found";
         } else {
             gameResultsCount.textContent = gameList.length + " games found";
+        }
+
+        // Display a message when no games match the selected criteria.
+        if (gameList.length === 0) {
+            gameCatalogEmpty.hidden = false;
+        } else {
+            gameCatalogEmpty.hidden = true;
         }
     }
 }
