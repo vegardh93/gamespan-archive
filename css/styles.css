@@ -447,3 +447,66 @@ select:focus-visible {
     color: var(--color-text-secondary);
     text-align: center;
 }
+
+/* Game Details */
+.game-details__back-link {
+    display: inline-block;
+    margin-bottom: var(--spacing-large);
+    color: var(--color-accent);
+}
+
+.game-details__back-link:hover {
+    color: var(--color-accent-hover);
+}
+
+/* Game Details Layout */
+.game-details__layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+    gap: var(--spacing-extra-large);
+}
+
+/* Game Cover */
+.game-details__cover img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    border-radius: var(--border-radius);
+}
+
+/* Game Content */
+.game-details__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-large);
+}
+
+.game-details__description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-description);
+}
+
+/* Game Information */
+.game-details__information {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small);
+}
+
+.game-details__information-item {
+    color: var(--color-text-secondary);
+}
+
+.game-details__information-item strong {
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Library Controls */
+.library-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-medium);
+    margin-top: var(--spacing-medium);
+}
