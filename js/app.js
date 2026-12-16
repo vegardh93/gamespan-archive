@@ -347,3 +347,17 @@ function getRandomGame() {
     // Return the game at the randomly selected index.
     return games[randomIndex];
 }
+
+// Random Game Navigation
+function openRandomGame() {
+    const randomGame = getRandomGame();
+
+    // Navigate to the selected game's details page.
+    window.location.href = "./game.html?id=" + randomGame.id;
+}
+
+const randomGameButton = document.getElementById("random-game-button");
+
+if (randomGameButton) {
+    randomGameButton.addEventListener("click", openRandomGame);
+}
