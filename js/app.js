@@ -338,3 +338,12 @@ function renderGameDetails() {
 }
 
 renderGameDetails();
+
+// Random Game Selection
+function getRandomGame() {
+    // Generate a random index within the game database.
+    const randomIndex = Math.floor(Math.random() * games.length);
+
+    // Return the game at the randomly selected index.
+    return games[randomIndex];
+}
