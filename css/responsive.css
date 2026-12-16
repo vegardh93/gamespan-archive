@@ -36,6 +36,15 @@
 
 /* Hamburger Menu */
 @media (max-width: 660px) {
+    /* Typography and Spacing */
+    :root {
+        --font-size-heading1: 2rem;
+        --font-size-heading2: 1.5rem;
+        --font-size-heading3: 1.125rem;
+        --font-size-description: 1rem;
+        --spacing-section: 2rem;
+    }
+
     .header__container {
         flex-wrap: wrap;
         gap: var(--spacing-medium);
@@ -74,19 +83,40 @@
     .game-details__layout {
         grid-template-columns: 1fr;
     }
-    
+
     .game-details__cover {
         max-width: 20rem;
         margin: 0 auto;
     }
-    
+
     .game-details__cover img {
         aspect-ratio: auto;
         height: auto;
     }
+
+    /* Platform and Genre Cards */
+    .platform-card,
+    .genre-card {
+        padding: var(--spacing-medium);
+    }
+
+    .platform-card__link,
+    .genre-card__link {
+        padding-left: var(--spacing-small);
+        padding-right: var(--spacing-small);
+    }
 }
 
 @media (max-width: 480px) {
+    /* Typography and Spacing */
+    :root {
+        --font-size-heading1: 1.75rem;
+        --font-size-heading2: 1.25rem;
+        --font-size-website-name: 1.25rem;
+        --spacing-section: 1.5rem;
+        --spacing-extra-large: 1.5rem;
+    }    
+
     /* Catalog Grids */
     .game-grid,
     .platform-grid,
