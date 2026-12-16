@@ -475,3 +475,11 @@ function renderGenreCatalog() {
 }
 
 renderGenreCatalog();
+
+// Personal Library
+const personalLibrary = {
+    favorites: [],
+    wishlist: [],
+    owned: [],
+    completed: []
+};
