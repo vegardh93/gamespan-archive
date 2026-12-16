@@ -10,7 +10,7 @@
     --color-accent-hover: #ffd08a;
     --color-accent-text: #101418;
     /* Font family */
-    --font-family: "Inter", Arial, sans-serif;
+    --font-family: "Inter", "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
     /* Font sizes */
     --font-size-small: 0.875rem;
     --font-size-body: 1rem;
