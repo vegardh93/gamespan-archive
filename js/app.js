@@ -483,3 +483,32 @@ const personalLibrary = {
     owned: [],
     completed: []
 };
+
+// Library Management
+function toggleLibraryGame(category, gameId) {
+    const categoryGames = personalLibrary[category];
+    const gameIndex = categoryGames.indexOf(gameId);
+
+    if (gameIndex === -1) {
+        // Add the game if it is not already in the category.
+        categoryGames.push(gameId);
+    } else {
+        // Remove the game if it is already in the category.
+        categoryGames.splice(gameIndex, 1);
+    }
+}
+
+// Favorites Management
+function toggleFavoriteGame() {
+    const selectedGame = getSelectedGame();
+
+    if (selectedGame) {
+        toggleLibraryGame("favorites", selectedGame.id);
+    }
+}
+
+const favoriteButton = document.getElementById("favorite-button");
+
+if (favoriteButton) {
+    favoriteButton.addEventListener("click", toggleFavoriteGame);
+}
