@@ -361,3 +361,54 @@ const randomGameButton = document.getElementById("random-game-button");
 if (randomGameButton) {
     randomGameButton.addEventListener("click", openRandomGame);
 }
+
+// Platform Card
+function createPlatformCard(platform) {
+    const platformCard = document.createElement("article");
+    platformCard.classList.add("platform-card");
+
+    const platformTitle = document.createElement("h2");
+    platformTitle.classList.add("platform-card__title");
+    platformTitle.textContent = platform.name;
+
+    const platformManufacturer = document.createElement("p");
+    platformManufacturer.classList.add("platform-card__metadata");
+    platformManufacturer.textContent = platform.manufacturer;
+
+    const platformReleaseYear = document.createElement("p");
+    platformReleaseYear.classList.add("platform-card__metadata");
+
+    // Only display the release year if one is available.
+    if (platform.releaseYear !== null) {
+        platformReleaseYear.textContent = "Released: " + platform.releaseYear;
+    }
+
+    const platformLink = document.createElement("a");
+    platformLink.classList.add("button", "button--primary", "platform-card__link");
+    platformLink.href = "./games.html";
+    platformLink.textContent = "Browse Games";
+
+    platformCard.append(platformTitle, platformManufacturer);
+
+    if (platform.releaseYear !== null) {
+        platformCard.append(platformReleaseYear);
+    }
+
+    platformCard.append(platformLink);
+
+    return platformCard;
+}
+
+// Platform Catalog
+function renderPlatformCatalog() {
+    const platformCatalogGrid = document.getElementById("platform-catalog-grid");
+
+    if (platformCatalogGrid) {
+        platforms.forEach(function(platform) {
+            const platformCard = createPlatformCard(platform);
+            platformCatalogGrid.append(platformCard);
+        });
+    }
+}
+
+renderPlatformCatalog();
