@@ -211,6 +211,30 @@ function resetGameCatalog() {
     updateGameCatalog();
 }
 
+// Platform Filter from URL
+function applyPlatformFilterFromUrl(platformFilter) {
+    const selectedPlatform = platforms.find(function(platform) {
+        return window.location.search === "?platform=" + encodeURIComponent(platform.name);
+    });
+
+    // Apply the platform filter if a matching platform is found.
+    if (selectedPlatform) {
+        platformFilter.value = selectedPlatform.name;
+    }
+}
+
+// Genre Filter from URL
+function applyGenreFilterFromUrl(genreFilter) {
+    const selectedGenre = genres.find(function(genre) {
+        return window.location.search === "?genre=" + encodeURIComponent(genre.name);
+    });
+
+    // Apply the genre filter if a matching genre is found.
+    if (selectedGenre) {
+        genreFilter.value = selectedGenre.name;
+    }
+}
+
 // Game Catalog Initialization
 function initializeGameCatalog() {
     const gameSearch = document.getElementById("game-search");
@@ -224,6 +248,8 @@ function initializeGameCatalog() {
         populateGenreFilter();
         populatePlatformFilter();
         populateReleaseYearFilter();
+        applyPlatformFilterFromUrl(platformFilter);
+        applyGenreFilterFromUrl(genreFilter);
 
         gameSearch.addEventListener("input", updateGameCatalog);
         genreFilter.addEventListener("change", updateGameCatalog);
@@ -361,3 +387,91 @@ const randomGameButton = document.getElementById("random-game-button");
 if (randomGameButton) {
     randomGameButton.addEventListener("click", openRandomGame);
 }
+
+// Platform Card
+function createPlatformCard(platform) {
+    const platformCard = document.createElement("article");
+    platformCard.classList.add("platform-card");
+
+    const platformTitle = document.createElement("h2");
+    platformTitle.classList.add("platform-card__title");
+    platformTitle.textContent = platform.name;
+
+    const platformManufacturer = document.createElement("p");
+    platformManufacturer.classList.add("platform-card__metadata");
+    platformManufacturer.textContent = platform.manufacturer;
+
+    const platformReleaseYear = document.createElement("p");
+    platformReleaseYear.classList.add("platform-card__metadata");
+
+    // Only display the release year if one is available.
+    if (platform.releaseYear !== null) {
+        platformReleaseYear.textContent = "Released: " + platform.releaseYear;
+    }
+
+    const platformLink = document.createElement("a");
+    platformLink.classList.add("button", "button--primary", "platform-card__link");
+    platformLink.href = "./games.html?platform=" + encodeURIComponent(platform.name);
+    platformLink.textContent = "Browse Games";
+
+    platformCard.append(platformTitle, platformManufacturer);
+
+    if (platform.releaseYear !== null) {
+        platformCard.append(platformReleaseYear);
+    }
+
+    platformCard.append(platformLink);
+
+    return platformCard;
+}
+
+// Platform Catalog
+function renderPlatformCatalog() {
+    const platformCatalogGrid = document.getElementById("platform-catalog-grid");
+
+    if (platformCatalogGrid) {
+        platforms.forEach(function(platform) {
+            const platformCard = createPlatformCard(platform);
+            platformCatalogGrid.append(platformCard);
+        });
+    }
+}
+
+renderPlatformCatalog();
+
+// Genre Card
+function createGenreCard(genre) {
+    const genreCard = document.createElement("article");
+    genreCard.classList.add("genre-card");
+
+    const genreTitle = document.createElement("h2");
+    genreTitle.classList.add("genre-card__title");
+    genreTitle.textContent = genre.name;
+
+    const genreDescription = document.createElement("p");
+    genreDescription.classList.add("genre-card__description");
+    genreDescription.textContent = genre.description;
+
+    const genreLink = document.createElement("a");
+    genreLink.classList.add("button", "button--primary", "genre-card__link");
+    genreLink.href = "./games.html?genre=" + encodeURIComponent(genre.name);
+    genreLink.textContent = "Browse Games";
+
+    genreCard.append(genreTitle, genreDescription, genreLink);
+
+    return genreCard;
+}
+
+// Genre Catalog
+function renderGenreCatalog() {
+    const genreCatalogGrid = document.getElementById("genre-catalog-grid");
+
+    if (genreCatalogGrid) {
+        genres.forEach(function(genre) {
+            const genreCard = createGenreCard(genre);
+            genreCatalogGrid.append(genreCard);
+        });
+    }
+}
+
+renderGenreCatalog();
