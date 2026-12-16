@@ -622,6 +622,7 @@ function getLibraryGames(category) {
 // Render Personal Library
 function renderPersonalLibrary(category) {
     const libraryCatalogGrid = document.getElementById("library-catalog-grid");
+    const libraryCatalogEmpty = document.getElementById("library-catalog-empty");
 
     if (libraryCatalogGrid) {
         const libraryGames = getLibraryGames(category);
@@ -634,6 +635,13 @@ function renderPersonalLibrary(category) {
             const gameCard = createGameCard(game, "h2");
             libraryCatalogGrid.append(gameCard);
         });
+
+        // Display a message when the selected category is empty.
+        if (libraryGames.length === 0) {
+            libraryCatalogEmpty.hidden = false;
+        } else {
+            libraryCatalogEmpty.hidden = true;
+        }
     }
 }
 
