@@ -412,3 +412,40 @@ function renderPlatformCatalog() {
 }
 
 renderPlatformCatalog();
+
+// Genre Card
+function createGenreCard(genre) {
+    const genreCard = document.createElement("article");
+    genreCard.classList.add("genre-card");
+
+    const genreTitle = document.createElement("h2");
+    genreTitle.classList.add("genre-card__title");
+    genreTitle.textContent = genre.name;
+
+    const genreDescription = document.createElement("p");
+    genreDescription.classList.add("genre-card__description");
+    genreDescription.textContent = genre.description;
+
+    const genreLink = document.createElement("a");
+    genreLink.classList.add("button", "button--primary", "genre-card__link");
+    genreLink.href = "./games.html";
+    genreLink.textContent = "Browse Games";
+
+    genreCard.append(genreTitle, genreDescription, genreLink);
+
+    return genreCard;
+}
+
+// Genre Catalog
+function renderGenreCatalog() {
+    const genreCatalogGrid = document.getElementById("genre-catalog-grid");
+
+    if (genreCatalogGrid) {
+        genres.forEach(function(genre) {
+            const genreCard = createGenreCard(genre);
+            genreCatalogGrid.append(genreCard);
+        });
+    }
+}
+
+renderGenreCatalog();
