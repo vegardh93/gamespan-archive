@@ -74,10 +74,15 @@
     .game-details__layout {
         grid-template-columns: 1fr;
     }
-
+    
     .game-details__cover {
         max-width: 20rem;
         margin: 0 auto;
+    }
+    
+    .game-details__cover img {
+        aspect-ratio: auto;
+        height: auto;
     }
 }
 
@@ -92,5 +97,17 @@
     /* Catalog Controls */
     .catalog-controls {
         grid-template-columns: 1fr;
+    }
+
+    /* Library Controls */
+    .library-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    /* Library Categories */
+    .library-categories {
+        flex-direction: column;
+        align-items: stretch;
     }
 }
