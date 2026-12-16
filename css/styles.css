@@ -510,3 +510,20 @@ select:focus-visible {
     gap: var(--spacing-medium);
     margin-top: var(--spacing-medium);
 }
+
+/* Platform and Genre Catalogs */
+.platform-catalog__introduction,
+.genre-catalog__introduction {
+    margin-bottom: var(--spacing-extra-large);
+}
+
+.platform-catalog__title,
+.genre-catalog__title {
+    margin-bottom: var(--spacing-small);
+}
+
+.platform-catalog__description,
+.genre-catalog__description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-description);
+}
