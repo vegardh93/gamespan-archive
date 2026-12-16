@@ -527,3 +527,18 @@ const wishlistButton = document.getElementById("wishlist-button");
 if (wishlistButton) {
     wishlistButton.addEventListener("click", toggleWishlistGame);
 }
+
+// Owned Games Management
+function toggleOwnedGame() {
+    const selectedGame = getSelectedGame();
+
+    if (selectedGame) {
+        toggleLibraryGame("owned", selectedGame.id);
+    }
+}
+
+const ownedButton = document.getElementById("owned-button");
+
+if (ownedButton) {
+    ownedButton.addEventListener("click", toggleOwnedGame);
+}
