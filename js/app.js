@@ -477,12 +477,28 @@ function renderGenreCatalog() {
 renderGenreCatalog();
 
 // Personal Library
-const personalLibrary = {
-    favorites: [],
-    wishlist: [],
-    owned: [],
-    completed: []
-};
+const personalLibrary = loadPersonalLibrary();
+
+// Load Personal Library
+function loadPersonalLibrary() {
+    const savedLibrary = localStorage.getItem("personalLibrary");
+
+    if (savedLibrary) {
+        return JSON.parse(savedLibrary);
+    } else {
+        return {
+            favorites: [],
+            wishlist: [],
+            owned: [],
+            completed: []
+        };
+    }
+}
+
+// Save Personal Library
+function savePersonalLibrary() {
+    localStorage.setItem("personalLibrary", JSON.stringify(personalLibrary));
+}
 
 // Library Management
 function toggleLibraryGame(category, gameId) {
@@ -496,6 +512,9 @@ function toggleLibraryGame(category, gameId) {
         // Remove the game if it is already in the category.
         categoryGames.splice(gameIndex, 1);
     }
+
+    // Save the updated personal library.
+    savePersonalLibrary();
 }
 
 // Favorites Management
