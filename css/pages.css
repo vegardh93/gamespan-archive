@@ -159,6 +159,17 @@
     margin-top: var(--spacing-medium);
 }
 
+/* Game Not Found */
+.game-details__layout--not-found {
+    grid-template-columns: 1fr;
+}
+
+.game-details__layout--not-found .game-details__cover,
+.game-details__layout--not-found .game-details__information,
+.game-details__layout--not-found .library-controls {
+    display: none;
+}
+
 /* Platform and Genre Catalogs */
 .platform-catalog__introduction,
 .genre-catalog__introduction {

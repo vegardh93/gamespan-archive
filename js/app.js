@@ -321,8 +321,18 @@ function renderGameDetails() {
             gameGenres.textContent = selectedGame.genres.join(", ");
             gamePlatforms.textContent = selectedGame.platforms.join(", ");
 
-            // Update the browser tab title.
             document.title = "GameSpan Archive | " + selectedGame.title;
+        } else {
+            // Handle missing or invalid game identifiers.
+            const gameDetailsLayout = document.querySelector(".game-details__layout");
+            const gameDescription = document.getElementById("game-description");
+
+            gameTitle.textContent = "Game Not Found";
+            gameDescription.textContent = "The requested game could not be found in the database.";
+
+            gameDetailsLayout.classList.add("game-details__layout--not-found");
+
+            document.title = "GameSpan Archive | Game Not Found";
         }
     }
 }
