@@ -14,7 +14,7 @@ https://github.com/vegardh93/gamespan-archive
 
 ## Website
 
-Deployment link pending.
+https://vegardh93.github.io/gamespan-archive/
 
 ## Disclaimer
 
