@@ -10,3 +10,36 @@ function toggleNavigation() {
 }
 
 menuButton.addEventListener("click", toggleNavigation);
+
+// Game Cards
+function createGameCard(game, headingTag) {
+    const gameCard = document.createElement("a");
+    gameCard.classList.add("game-card");
+    gameCard.href = `./game.html?id=${game.id}`;
+
+    const gameCover = document.createElement("img");
+    gameCover.classList.add("game-card__cover");
+    gameCover.src = game.coverImage;
+    gameCover.alt = `Cover art for ${game.title}`;
+
+    const gameContent = document.createElement("div");
+    gameContent.classList.add("game-card__content");
+
+    const gameTitle = document.createElement(headingTag);
+    gameTitle.classList.add("game-card__title");
+    gameTitle.textContent = game.title;
+
+    const gameMetadata = document.createElement("p");
+    gameMetadata.classList.add("game-card__metadata");
+
+    // Extract the release year from the release date.
+    const releaseYear = game.releaseDate.slice(0, 4);
+
+    gameMetadata.textContent = game.releaseYear + " | " + game.primaryGenre;
+
+    // Assemble the game card.
+    gameContent.append(gameTitle, gameMetadata);
+    gameCard.append(gameCover, gameContent);
+
+    return gameCard;
+}
