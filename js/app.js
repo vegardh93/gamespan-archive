@@ -618,3 +618,23 @@ function getLibraryGames(category) {
 
     return matchingGames;
 }
+
+// Render Personal Library
+function renderPersonalLibrary(category) {
+    const libraryCatalogGrid = document.getElementById("library-catalog-grid");
+
+    if (libraryCatalogGrid) {
+        const libraryGames = getLibraryGames(category);
+
+        // Clear previously rendered game cards.
+        libraryCatalogGrid.textContent = "";
+
+        // Create a game card for each saved game.
+        libraryGames.forEach(function(game) {
+            const gameCard = createGameCard(game, "h2");
+            libraryCatalogGrid.append(gameCard);
+        });
+    }
+}
+
+renderPersonalLibrary("owned");
