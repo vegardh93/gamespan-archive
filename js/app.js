@@ -125,18 +125,43 @@ function populateReleaseYearFilter() {
     }
 }
 
+// Game Sorting
+function sortGames(gameList, selectedSort) {
+    if (selectedSort === "titleAscending") {
+        gameList.sort(function(firstGame, secondGame) {
+            return firstGame.title.localeCompare(secondGame.title);
+        });
+    } else if (selectedSort === "titleDescending") {
+        gameList.sort(function(firstGame, secondGame) {
+            return secondGame.title.localeCompare(firstGame.title);
+        });
+    } else if (selectedSort === "releaseYearDescending") {
+        gameList.sort(function(firstGame, secondGame) {
+            return secondGame.releaseDate.slice(0, 4) - firstGame.releaseDate.slice(0, 4);
+        });
+    } else if (selectedSort === "releaseYearAscending") {
+        gameList.sort(function(firstGame, secondGame) {
+            return firstGame.releaseDate.slice(0, 4) - secondGame.releaseDate.slice(0, 4);
+        });
+    }
+
+    return gameList;
+}
+
 // Game Search and Filtering
 function updateGameCatalog() {
     const gameSearch = document.getElementById("game-search");
     const genreFilter = document.getElementById("genre-filter");
     const platformFilter = document.getElementById("platform-filter");
     const releaseYearFilter = document.getElementById("release-year-filter");
+    const gameSort = document.getElementById("game-sort");
 
     if (gameSearch) {
         const searchText = gameSearch.value.toLowerCase().trim();
         const selectedGenre = genreFilter.value;
         const selectedPlatform = platformFilter.value;
         const selectedReleaseYear = releaseYearFilter.value;
+        const selectedSort = gameSort.value;
 
         const matchingGames = games.filter(function(game) {
             const releaseYear = game.releaseDate.slice(0, 4);
@@ -149,7 +174,9 @@ function updateGameCatalog() {
             return matchesSearch && matchesGenre && matchesPlatform && matchesReleaseYear;
         });
 
-        renderGameCatalog(matchingGames);
+        const sortedGames = sortGames(matchingGames, selectedSort);
+
+        renderGameCatalog(sortedGames);
     }
 }
 
@@ -159,6 +186,7 @@ function initializeGameCatalog() {
     const genreFilter = document.getElementById("genre-filter");
     const platformFilter = document.getElementById("platform-filter");
     const releaseYearFilter = document.getElementById("release-year-filter");
+    const gameSort = document.getElementById("game-sort");
 
     if (gameSearch) {
         populateGenreFilter();
@@ -169,6 +197,7 @@ function initializeGameCatalog() {
         genreFilter.addEventListener("change", updateGameCatalog);
         platformFilter.addEventListener("change", updateGameCatalog);
         releaseYearFilter.addEventListener("change", updateGameCatalog);
+        gameSort.addEventListener("change", updateGameCatalog);
 
         updateGameCatalog();
     }
