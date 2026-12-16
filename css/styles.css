@@ -307,3 +307,45 @@ select:focus-visible {
 .genre-card__link {
     margin-top: auto;
 }
+
+/* Form Fields */
+.catalog-controls__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small);
+}
+
+/* Form Labels */
+.catalog-controls__field label {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+}
+
+/* Search Fields and Dropdown Menus */
+.catalog-controls__field input,
+.catalog-controls__field select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: var(--spacing-small) var(--spacing-medium);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+/* Search Placeholder */
+.catalog-controls__field input::placeholder {
+    color: var(--color-text-secondary);
+}
+
+/* Form Field Hover */
+.catalog-controls__field input:hover,
+.catalog-controls__field select:hover {
+    border-color: var(--color-accent);
+}
+
+/* Dropdown Menus */
+.catalog-controls__field select {
+    cursor: pointer;
+}
